@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Venta de Ropa</title>
+</head>
+<body>
+    <h1>Registro de Ventas de Ropa</h1>
+
+    <script>
+        let nombre = prompt("Ingrese su nombre:");
+        let productos = ["Camiseta", "Pantalón", "Chaqueta"];
+        let cantidades = [0, 0, 0];
+        let continuar = "s";
+
+        while (continuar.toLowerCase() === "s") {
+            let tipo = parseInt(prompt("Ingrese el tipo de producto (1: Camiseta, 2: Pantalón, 3: Chaqueta):"));
+
+            if (tipo >= 1 && tipo <= 3) {
+                cantidades[tipo - 1]++;
+            } else {
+                alert("Tipo de producto no válido");
+            }
+            continuar = prompt("¿Desea registrar otra venta? (s/n):");
+        }
+
+        document.write("<h3>Resumen de Ventas</h3>");
+        let total = 0;
+
+        for (let i = 0; i < productos.length; i++) {
+            document.write(productos[i] + " = " + cantidades[i] + "<br>");
+            total += cantidades[i];
+        }
+
+        document.write("<br><b>Total de productos vendidos:</b> " + total + "<br>");
+        document.write("<br><b>El cliente " + nombre + " llevo " + total + " productos en total </b><br>");
+
+        document.write("<br><b>Detalle de la compra:</b><br>");
+        for (let i = 0; i < productos.length; i++) {
+            if (cantidades[i] > 0) {
+                document.write(cantidades[i] + " " + productos[i] + "<br>");
+            }
+        }
+    </script>
+</body>
+</html>
